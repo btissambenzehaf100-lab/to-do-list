@@ -6,3 +6,104 @@
 li {
     cursor: pointer;
 }
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 500px;
+    margin: 50px auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.taskForm {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.taskInput {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.taskButton {
+    padding: 10px 20px;
+    background-color:  #2f5d50;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.taskButton:hover {
+    background-color:  #cfe3da;
+    transition: background-color 0.3s ease;
+    color: black;
+}
+
+.taskList {
+    list-style-type: none;
+    padding: 0px 0px 0px 0px;
+
+}
+
+li {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+li:hover {
+    background-color:  #f6e3bf;
+    border-radius: 5px;
+}
+
+li button {
+    background-color: #cfe3da;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: black;
+}
+
+li button:hover {
+    background-color: #2f5d50;
+    color: #fff;
+    transition: background-color 0.3s ease;
+}
+
+@media (max-width : 375px) {
+    .container {
+        width: 90%;
+        margin: 20px auto;
+    }
+
+    .taskForm {
+        flex-direction: column;
+    }
+
+    .taskButton {
+        width: 100%;
+    }
+    li {
+        overflow-wrap: break-word;
+    }
+}
+
