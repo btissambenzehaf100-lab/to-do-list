@@ -1,17 +1,63 @@
-const title = document.querySelector('h1');
-//console.log(title);
-
 const form = document.querySelector('#form');
-//console.log(form);
-
-const label = document.querySelector('label[for="taskInput"]');
-//console.log(label);
 
 const input = document.querySelector('#taskInput');
-//console.log(input);
-
-const button = document.querySelector('button');
-//console.log(button);
 
 const ul = document.querySelector('#taskList');
-// console.log(ul);
+
+let tasks = [
+    {
+        id: 1,
+        text: 'Learn JavaScript',
+        completed: true,
+    },
+    {
+        id: 2,
+        text: 'Build a to-do app',
+        completed: false,
+    },
+];
+
+console.log(tasks);
+
+function renderTasks() {
+
+    ul.innerHTML = '';
+
+    tasks.forEach((task) => {
+
+        const li = document.createElement('li');
+
+        li.textContent = task.text;
+
+        ul.appendChild(li);
+
+        if (task.completed) {
+
+            li.classList.add('done');
+
+        }
+    });
+}
+
+renderTasks();
+
+form.addEventListener('submit', (e) => {
+
+    e.preventDefault();
+
+    const taskText = input.value.trim();
+
+    if (taskText === '') {
+
+        return;
+    }
+    tasks.push({
+        id: Date.now(),
+        text: taskText,
+        completed: false,
+    });
+
+    renderTasks();
+
+    input.value = '';
+});
