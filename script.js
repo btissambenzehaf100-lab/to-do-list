@@ -4,18 +4,7 @@ const input = document.querySelector('#taskInput');
 
 const ul = document.querySelector('#taskList');
 
-let tasks = [
-    {
-        id: 1,
-        text: 'Learn JavaScript',
-        completed: true,
-    },
-    {
-        id: 2,
-        text: 'Build a to-do app',
-        completed: false,
-    },
-];
+let tasks = [];
 
 console.log(tasks);
 
@@ -37,7 +26,24 @@ function renderTasks() {
 
         }
         li.addEventListener('click', () => {
+
             task.completed = !task.completed;
+            renderTasks();
+
+        });
+
+        const deleteButton = document.createElement('button');
+
+        deleteButton.textContent = 'Delete';
+
+        li.appendChild(deleteButton);
+
+        deleteButton.addEventListener('click', (e) => {
+
+            e.stopPropagation();
+
+            tasks = tasks.filter((t) => t.id !== task.id);
+
             renderTasks();
         });
     });
