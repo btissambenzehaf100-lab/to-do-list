@@ -36,6 +36,10 @@ function renderTasks() {
             li.classList.add('done');
 
         }
+        li.addEventListener('click', () => {
+            task.completed = !task.completed;
+            renderTasks();
+        });
     });
 }
 
@@ -57,7 +61,7 @@ form.addEventListener('submit', (e) => {
         completed: false,
     });
 
-    renderTasks();
-
     input.value = '';
+
+    renderTasks();
 });
