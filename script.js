@@ -4,7 +4,7 @@ const input = document.querySelector('#taskInput');
 
 const ul = document.querySelector('#taskList');
 
-let tasks = [];
+let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
 
 console.log(tasks);
 
@@ -28,7 +28,10 @@ function renderTasks() {
         li.addEventListener('click', () => {
 
             task.completed = !task.completed;
+
             renderTasks();
+
+            saveTasks()
 
         });
 
@@ -45,6 +48,8 @@ function renderTasks() {
             tasks = tasks.filter((t) => t.id !== task.id);
 
             renderTasks();
+
+            saveTasks()
         });
     });
 }
@@ -70,4 +75,11 @@ form.addEventListener('submit', (e) => {
     input.value = '';
 
     renderTasks();
+
+    saveTasks()
 });
+
+function saveTasks() {
+
+    localStorage.setItem('tasks', JSON.stringify(tasks));
+};
